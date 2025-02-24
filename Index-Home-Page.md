@@ -43,9 +43,6 @@ const RenderResultItem = ({ item }: { item: EbayItem }) => {
           <Text className="text-left text-l ml-1 text-white">Listed Price: ${item.price.value}</Text>
           <Text className="text-left ml-1 text-white">Condition: {item.condition}</Text>
 
-
-
-
         </TouchableOpacity>
 
         {/* Zoom up modal */}
@@ -110,9 +107,7 @@ const RenderResultItem = ({ item }: { item: EbayItem }) => {
                 />
               </Modal>
             </View>
-
           </View>
-
         </Modal>
       </View>
     )
