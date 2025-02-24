@@ -15,6 +15,45 @@ The start of the file has permission request in order to manage the camera
   }
 ```
 
+
+# Saving and Delete Item from Firebase
+
+## Saving
+```js
+  const saveItem = async (item: EbayItem) => {
+    const cleanTitle = item.title.replace(/[^a-zA-Z0-9]/g, "_");
+    const saveRef = `users/${userUID}/savedItems/${cleanTitle}`
+    const itemRef = dbRef(database, saveRef);
+
+    try {
+      await set(itemRef, {
+        title: item.title,
+        price: item.price,
+        image: item.image,
+        condition: item.condition,
+        id: item.id
+      });
+      console.log('saved Item: ', item.title)
+    } catch (error: any) {
+      console.error("Save Error: ", error);
+    }
+  }
+```
+## Deleting
+```js
+const deleteSavedItem = async (item: EbayItem) => {
+    const cleanTitle = item.title.replace(/[^a-zA-Z0-9]/g, "_");
+    const saveRef = dbRef(database, `users/${userUID}/savedItems/${cleanTitle}`);
+    
+     try {
+      await remove(saveRef);
+      console.log('Removed Item: ', item.title)
+    } catch (error: any) {
+      console.error("Delete Error: ", error);
+    }
+  }
+```
+
 ## renderResultItem
 Formatting for the result box, which formats the search results recieved into something our scrollview can use.
 
