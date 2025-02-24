@@ -46,7 +46,8 @@ If text exists this handles the text search
 ## getAvgPrice
 Takes in a list of Ebay items and calculates the average based on the length and price.
 
-`const getAvgPrice = (list: EbayItem[] | null): number => {
+```js
+const getAvgPrice = (list: EbayItem[] | null): number => {
     if (list == null || list.length == 0) {
       return 0;
     } else {
@@ -54,7 +55,8 @@ Takes in a list of Ebay items and calculates the average based on the length and
       const avg = total / list.length
       return parseFloat(avg.toFixed(2));
     }
-  };`
+  };
+```
 
 ## return 
 This is the formatting for all of the code, managing and calling functions in order to manage the home/index page
