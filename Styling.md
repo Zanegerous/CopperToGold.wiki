@@ -10,7 +10,7 @@ Add these these imports to your page:
 ```js
 import "CTG/global.css";
 import defaultStyle from "CTG/app/styles/defaultStyle"; // Default style
-import { useTheme } from "CTG/app/context/ThemeContext.tsx"; // Used for getting if app is in light or dark mode
+import { useTheme } from "CTG/app/context/ThemeContext"; // Used for getting if app is in light or dark mode
 import { useColorScheme } from "nativewind"; // Used for setting light/dark mode
 ```
 
