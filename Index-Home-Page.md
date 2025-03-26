@@ -230,5 +230,27 @@ const getAvgPrice = (list: EbayItem[] | null): number => {
   };
 ```
 
+## Translation
+Added all the i18n text translation for english to spanish to all text in the index.
+```js
+ <View className="bg-slate-600 flex-1 border-black rounded-md border-spacing-4 border-2 mb-4 mr-5 ml-5 w-2/5">
+        <TouchableOpacity
+          onPress={() => { setResultModal(true) }}
+          className=""
+        >
+
+          {/*This is the outside image*/}
+          <Image
+            source={{ uri: item.image }}
+            className="h-48 m-1 rounded-lg"
+            resizeMode='contain'
+          />
+          <Text className="text-center color-blue-900 font-semibold m-2 rounded-lg bg-zinc-400 text-sm">{item.title}</Text>
+          <Text className="text-left text-l ml-1 text-white">{t("PriceListed")}: ${item.price.value}</Text>
+          <Text className="text-left ml-1 text-white">{t("ItemConditioning")}: {item.condition}</Text>
+        </TouchableOpacity>
+```
+
 ## return 
 This is the formatting for all of the code, managing and calling functions in order to manage the home/index page
+
