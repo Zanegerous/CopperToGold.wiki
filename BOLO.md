@@ -1,5 +1,5 @@
 ### Place holder data
-this portion of the code is how the placeholder data was added in, this will be changed in the future to take in data from the ebay api and show it on the list.
+this portion of the code initializes temporary placeholder data to simulate items retrieved from eBay. 
 ```js
 const placeholderItems = [
   {
