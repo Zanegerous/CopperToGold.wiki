@@ -41,7 +41,7 @@ const placeholderItems = [
 ```
 
 ### Swiping feature
-This portion of the code is what's responsible for being able to swipe the data left and right, which uses react native decker swipe library to accomplish.
+This part of the code implements the swipeable card interface. The component uses the react-native-deck-swiper library to create interactive, gesture-based functionality where users can swipe left or right on individual cards.
 
 ```js
 const onSwipedLeft = (index: number) => {
