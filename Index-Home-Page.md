@@ -153,6 +153,46 @@ const RenderResultItem = ({ item }: { item: EbayItem }) => {
   };
 ```
 
+## textSearch()
+Takes the image from the camera and determines what text is located in it, returning the text and placing it in the search bar for the user to edit before searching
+
+```js
+const takePictureText = async (camera: { takePictureAsync: () => any } | null) => {
+    try {
+        if (camera != null) {
+            
+            const apiKey = ''; // hidden for security reasons will be moved to back end
+            const photo = await camera.takePictureAsync();
+            const urifetch = await fetch(photo.uri);
+            const blob = await urifetch.blob();
+            const storage = getStorage();
+            const dateUploadTime = Date.now()
+            // upload the image ref
+            const folderLocation = `user/${getUserID()}/temp/${dateUploadTime}.jpg`
+            const imageRef = storageRef(storage, folderLocation);
+            await uploadBytes(imageRef, blob);
+            const firebaseUrl = await getDownloadURL(imageRef);
+
+            const endpointUrl = `https://api.apilayer.com/image_to_text/url?url=${encodeURIComponent(firebaseUrl)}`;
+
+            const response = await axios.get(endpointUrl, {
+                headers: {
+                    apiKey: apiKey,
+                },
+            });
+
+            const text = response.data.all_text;
+
+            // remove it once done.
+            await deleteObject(imageRef);
+            return text;
+        }
+    } catch (error) {
+        console.error('Error: ', error);
+        return 'Error'
+    }
+};
+```
 
 ## renderHistory
 This is the formatting for the history bar, located on the home page. currently not functional on the result page due to personal preference. 
