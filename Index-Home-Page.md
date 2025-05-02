@@ -194,6 +194,35 @@ const takePictureText = async (camera: { takePictureAsync: () => any } | null) =
 };
 ```
 
+There is also search settings which can be changed so that it is able to define what type of stuff you 
+```js
+ <View className={settingWrapper}>
+            <Text style={{ fontSize: scale(16) }} className={buttonText}>
+              Item Condition: {
+                itemCondition === 'all' ? 'All' :
+                  itemCondition === '1000' ? 'New' :
+                    itemCondition === '3000' ? 'Used' :
+                      itemCondition === '7000' ? 'Parts' : 'All'
+              }
+            </Text>
+            <Picker
+              selectedValue={itemCondition}
+              onValueChange={(value) => setItemCondition(value)}
+              style={{
+                height: 40,
+                width: '20%',
+                backgroundColor: '#fff',
+                borderRadius: 5,
+                textAlign: 'center',
+              }}
+            >
+              {itemConditionOptions.map((option) => (
+                <Picker.Item key={option.value} label={option.label} value={option.value} />
+              ))}
+            </Picker>
+          </View>
+```
+
 ## renderHistory
 This is the formatting for the history bar, located on the home page. currently not functional on the result page due to personal preference. 
 
