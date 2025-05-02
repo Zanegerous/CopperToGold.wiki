@@ -83,6 +83,8 @@ export const updateAmount = onRequest(async (req, res) => {
 });
 ```
 
+Everything is now securely updated aswell from the backend
+
 ```js
 export const resetUserLimits = onSchedule("every day 00:00", async () => {
     const usersRef = db.ref("users");
